@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How I Fell For You 💘</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: #fff0f6;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    /* Flying bird animation */
+    .bird {
+      position: absolute;
+      top: 50px;
+      left: -150px;
+      width: 100px;
+      animation: fly 5s linear infinite;
+    }
+
+    @keyframes fly {
+      0% { left: -150px; top: 50px; }
+      50% { top: 80px; }
+      100% { left: 110%; top: 50px; }
+    }
+
+    /* Egg */
+    .egg {
+      position: absolute;
+      top: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #fff;
+      width: 70px;
+      height: 90px;
+      border-radius: 50%;
+      border: 2px solid #aaa;
+      text-align: center;
+      line-height: 90px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+      animation: drop 2s ease-in forwards;
+      animation-delay: 3s;
+      opacity: 0;
+      z-index: 2;
+    }
+
+    @keyframes drop {
+      0% { top: 120px; opacity: 0; }
+      100% { top: 300px; opacity: 1; }
+    }
+
+    /* BOOM effect */
+    .boom {
+      font-size: 80px;
+      color: red;
+      font-weight: bold;
+      text-shadow: 3px 3px yellow;
+      display: none;
+      margin-top: 50px;
+      animation: pop 0.5s ease-out forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    /* Love message */
+    .message {
+      display: none;
+      font-size: 24px;
+      margin-top: 20px;
+      color: #ff2e63;
+    }
+
+    /* Slideshow */
+    .slideshow {
+      margin: 40px auto;
+      max-width: 500px;
+      position: relative;
+      display: none;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    .nav-buttons {
+      margin-top: 10px;
+    }
+
+    .nav-buttons button {
+      background-color: #ff4d6d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .nav-buttons button:hover {
+      background-color: #ff2e63;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bird -->
+  <img src="https://openclipart.org/download/284230/publicdomainq-0008331udgqln.svg" class="bird" alt="Bird" />
+
+  <!-- Egg -->
+  <div class="egg" id="egg">Click Me</div>
+
+  <!-- BOOM -->
+  <div class="boom" id="boom">💥 BOOM!</div>
+
+  <!-- Message -->
+  <div class="message" id="message">That's how I fell for you, shawty. 💘</div>
+
+  <!-- Slideshow -->
+  <div class="slideshow" id="slideshow">
+    <img class="slide active" src="https://i.pinimg.com/564x/9f/9f/b1/9f9fb12660a5b54a35149936e00d251b.jpg" alt="Quote 1">
+    <img class="slide" src="https://i.pinimg.com/474x/45/25/64/452564ec9482519d2634a2caf3f3d2d0.jpg" alt="Quote 2">
+    <img class="slide" src="https://media.tenor.com/OLJTc7KKoGgAAAAe/love-goku.png" alt="Quote 3">
+
+    <div class="nav-buttons">
+      <button id="prevBtn">← Prev</button>
+      <button id="nextBtn">Next →</button>
+    </div>
+  </div>
+
+  <script>
+    const egg = document.getElementById("egg");
+    const boom = document.getElementById("boom");
+    const message = document.getElementById("message");
+    const slideshow = document.getElementById("slideshow");
+
+    egg.addEventListener("click", () => {
+      egg.style.display = "none";
+      boom.style.display = "block";
+      setTimeout(() => {
+        message.style.display = "block";
+        slideshow.style.display = "block";
+      }, 1000);
+    });
+
+    // Manual slideshow controls
+    const slides = document.querySelectorAll(".slide");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === index);
+      });
+    }
+
+    prevBtn.addEventListener("click", () => {
+      currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+      showSlide(currentSlide);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      showSlide(currentSlide);
+    });
+  </script>
+
+</body>
+</html>
